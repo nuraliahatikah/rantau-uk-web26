@@ -141,6 +141,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .tl__year::after{content:"";position:absolute;right:-14px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--cream)}
 .tl__card{background:#fff;border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow);overflow:hidden}
 .tl__img{width:calc(100% + 52px);margin:-24px -26px 18px;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.tl__img--photo{aspect-ratio:3/2}
 .tl__card h3{color:var(--navy);margin-bottom:6px}
 .tl__card p{color:var(--mute);font-size:15.5px}
 @media (max-width:640px){
