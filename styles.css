@@ -72,7 +72,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .lead{color:var(--mute);font-size:17.5px;margin-top:14px}
 
 /* ---- hero ---- */
-.hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 85% -10%,rgba(180,24,45,.55),transparent 60%),radial-gradient(45% 55% at 0% 110%,rgba(245,196,0,.22),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy-2));color:var(--cream);padding:clamp(84px,12vw,150px) 0 clamp(96px,13vw,160px)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 80% at 85% -10%,rgba(180,24,45,.45),transparent 60%),radial-gradient(45% 55% at 0% 110%,rgba(245,196,0,.18),transparent 60%),linear-gradient(180deg,#0B1033 0%,#131A4A 60%,#1B2456 100%);color:var(--cream);padding:clamp(84px,12vw,150px) 0 0}
+.hero__skyline{position:relative;display:block;width:100%;height:auto;z-index:1;margin-top:clamp(-40px,-4vw,-20px)}
+@media (max-width:720px){.hero__skyline{margin-top:-20px;opacity:.95}}
 .hero__inner{position:relative;z-index:2;max-width:900px}
 .hero__kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:20px}
 .hero h1{font-size:clamp(46px,8vw,92px);font-weight:900}
@@ -85,7 +87,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__note-sep{margin:0 10px;color:var(--yellow)}
 .hero__wau{position:absolute;right:max(4vw,24px);top:8%;width:min(240px,26vw);z-index:1;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 14px 30px rgba(0,0,0,.4))}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
-.hero__glow{position:absolute;left:30%;bottom:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,0,.16),transparent 65%);z-index:0}
+.hero__glow{position:absolute;left:30%;top:30%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,0,.1),transparent 65%);z-index:0}
 @media (max-width:720px){.hero__wau{opacity:.5;width:150px;top:auto;bottom:12%}}
 
 /* ---- stats strip ---- */

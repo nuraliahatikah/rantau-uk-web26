@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -70,6 +70,73 @@
       <path d="M104 210 q-4 14 0 26 q4 14 0 24" stroke-dasharray="4 7"/>
     </g>
     <path class="wau__bow" d="M94 262 h12 m-9 8 h6" stroke="#F5C400" stroke-width="3" fill="none"/>
+  </svg>
+  <svg class="hero__skyline" viewBox="0 0 1440 320" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="towersGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2A356E"/>
+        <stop offset="1" stop-color="#1B2456"/>
+      </linearGradient>
+    </defs>
+    <!-- stars -->
+    <g fill="#F5F6FA" opacity=".7">
+      <circle cx="90" cy="42" r="1.6"/><circle cx="210" cy="90" r="1.2"/><circle cx="330" cy="36" r="1.4"/><circle cx="470" cy="80" r="1.1"/>
+      <circle cx="590" cy="40" r="1.5"/><circle cx="710" cy="100" r="1.2"/><circle cx="860" cy="46" r="1.4"/><circle cx="1010" cy="86" r="1.2"/>
+      <circle cx="1150" cy="38" r="1.5"/><circle cx="1290" cy="92" r="1.2"/><circle cx="1390" cy="50" r="1.4"/><circle cx="640" cy="140" r="1"/>
+      <circle cx="260" cy="150" r="1"/><circle cx="1120" cy="150" r="1"/>
+    </g>
+    <!-- hibiscus-gold moon -->
+    <circle cx="720" cy="66" r="34" fill="#F5C400" opacity=".9"/>
+    <path d="M676 52 a30 30 0 1 0 44 34 a22 22 0 1 1-44-34Z" fill="#0B1033" opacity=".35"/>
+    <!-- ===== left: Kuala Lumpur (KL Tower + Petronas Towers + kampung roofs) ===== -->
+    <g>
+      <path d="M138 300 L150 170 q1-16 8-24 l4-30 h6 l4 30 q7 8 8 24 l12 130 Z" fill="url(#towersGrad)"/>
+      <circle cx="164" cy="118" r="12" fill="#2A356E"/>
+      <path d="M164 106 l3-16 h-6 Z" fill="#2A356E"/>
+      <circle cx="164" cy="118" r="4" fill="#F5C400" opacity=".9"/>
+      <g>
+        <path d="M330 300 L330 90 L352 56 L374 90 L374 300 Z" fill="url(#towersGrad)"/>
+        <path d="M384 300 L384 110 L404 78 L424 110 L424 300 Z" fill="url(#towersGrad)"/>
+        <rect x="374" y="180" width="10" height="7" fill="#2A356E"/>
+        <path d="M352 56 L352 20 L356 32 L348 32 Z" fill="#2A356E"/>
+        <path d="M404 78 L404 46 L408 58 L400 58 Z" fill="#2A356E"/>
+        <g fill="#F5C400" opacity=".55">
+          <rect x="338" y="100" width="4" height="7"/><rect x="348" y="120" width="4" height="7"/><rect x="360" y="105" width="4" height="7"/><rect x="366" y="140" width="4" height="7"/><rect x="340" y="170" width="4" height="7"/><rect x="356" y="185" width="4" height="7"/><rect x="392" y="120" width="4" height="7"/><rect x="408" y="140" width="4" height="7"/><rect x="396" y="175" width="4" height="7"/><rect x="412" y="185" width="4" height="7"/>
+        </g>
+      </g>
+      <g fill="#232C60">
+        <path d="M220 300 L258 258 L296 300 Z"/><path d="M440 300 L470 272 L500 300 Z"/><path d="M60 300 L92 268 L124 300 Z"/>
+      </g>
+      <g fill="#F5C400" opacity=".4"><rect x="252" y="282" width="5" height="6"/><rect x="466" y="288" width="5" height="6"/><rect x="88" y="286" width="5" height="6"/></g>
+    </g>
+    <!-- ===== right: London (London Eye, Big Ben, Shard, Tower Bridge) ===== -->
+    <g>
+      <g fill="#232C60">
+        <rect x="1330" y="215" width="70" height="85"/><rect x="1190" y="230" width="50" height="70"/>
+      </g>
+      <g>
+        <rect x="1040" y="130" width="34" height="170" fill="url(#towersGrad)"/>
+        <path d="M1040 130 L1057 96 L1074 130 Z" fill="#2A356E"/>
+        <rect x="1046" y="146" width="22" height="26" rx="3" fill="#1B2456" stroke="#F5C400" stroke-width="2.5"/>
+        <path d="M1057 155 v8 M1053 159 h8" stroke="#F5C400" stroke-width="2"/>
+      </g>
+      <g stroke="#2A356E" fill="none">
+        <circle cx="960" cy="212" r="58" stroke-width="5"/>
+        <circle cx="960" cy="212" r="38" stroke-width="2" opacity=".7"/>
+        <path d="M960 212 L960 154 M960 212 L960 270 M960 212 L902 212 M960 212 L1018 212 M960 212 L919 171 M960 212 L1001 171 M960 212 L919 253 M960 212 L1001 253" stroke-width="1.5" opacity=".7"/>
+      </g>
+      <circle cx="960" cy="212" r="5" fill="#F5C400" opacity=".8"/>
+      <g>
+        <rect x="1240" y="170" width="16" height="130" fill="url(#towersGrad)"/>
+        <rect x="1310" y="150" width="16" height="150" fill="url(#towersGrad)"/>
+        <path d="M1240 170 L1248 140 L1256 170 Z" fill="#2A356E"/>
+        <path d="M1310 150 L1318 120 L1326 150 Z" fill="#2A356E"/>
+        <path d="M1256 226 Q1283 200 1310 226 L1310 240 Q1283 216 1256 240 Z" fill="#2A356E"/>
+        <g fill="#F5C400" opacity=".5"><rect x="1244" y="190" width="4" height="7"/><rect x="1314" y="170" width="4" height="7"/></g>
+      </g>
+      <path d="M1120 200 L1150 140 L1180 200 Z" fill="#232C60" opacity=".9"/>
+    </g>
+    <rect y="298" width="1440" height="22" fill="#232C60"/>
   </svg>
   <div class="hero__glow" aria-hidden="true"></div>
 </section>
