@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -308,6 +308,35 @@
 <!-- ============ FESTIVAL ============ -->
 <section id="festival" class="sec sec--festival">
   <div class="wrap">
+    <div class="boarding reveal" role="group" aria-label="Festival Rantau 2027 boarding pass">
+      <div class="boarding__main">
+        <p class="boarding__badge">Flagship event · 27th edition</p>
+        <h2 class="boarding__title">Festival Rantau <span class="boarding__year">2027</span></h2>
+        <p class="boarding__tag">A taste of all 13 states, in one London field.</p>
+        <div class="boarding__route" aria-hidden="true">
+          <div class="boarding__port"><span class="boarding__label">From</span><span class="boarding__code">KUL</span></div>
+          <div class="boarding__dash"><svg class="boarding__plane" viewBox="0 0 24 24" width="26" height="26"><path d="M21 4l-8.5 8.5L14 19l-2.4 1.6-2.4-6-6-2.4L4.8 9.8 11 11.5 19.5 3z" fill="#F5C400"/></svg></div>
+          <div class="boarding__port boarding__port--end"><span class="boarding__label">To</span><span class="boarding__code">LHR</span></div>
+        </div>
+        <div class="boarding__meta">
+          <div><span class="boarding__label">Dates</span><strong>Sat 12 – Sun 13 June 2027</strong></div>
+          <div><span class="boarding__label">Hours (UK time)</span><strong>11:00–21:00 both days</strong></div>
+          <div><span class="boarding__label">Venue</span><strong>Riverside Fields, London (fictional venue)</strong></div>
+          <div><span class="boarding__label">Countdown</span><strong id="boarding-countdown">—</strong></div>
+        </div>
+      </div>
+      <div class="boarding__stub">
+        <p class="boarding__admit">Admit all</p>
+        <svg class="boarding__barcode" viewBox="0 0 220 60" aria-hidden="true" preserveAspectRatio="none">
+          <g fill="#0B1033">
+            <rect x="0" width="4" height="60"/><rect x="8" width="2" height="60"/><rect x="14" width="5" height="60"/><rect x="22" width="2" height="60"/><rect x="28" width="3" height="60"/><rect x="35" width="6" height="60"/><rect x="44" width="2" height="60"/><rect x="50" width="4" height="60"/><rect x="57" width="2" height="60"/><rect x="63" width="3" height="60"/><rect x="70" width="5" height="60"/><rect x="78" width="2" height="60"/><rect x="84" width="4" height="60"/><rect x="91" width="2" height="60"/><rect x="97" width="6" height="60"/><rect x="106" width="2" height="60"/><rect x="112" width="3" height="60"/><rect x="119" width="4" height="60"/><rect x="126" width="2" height="60"/><rect x="132" width="5" height="60"/><rect x="140" width="2" height="60"/><rect x="146" width="3" height="60"/><rect x="153" width="4" height="60"/><rect x="160" width="2" height="60"/><rect x="166" width="6" height="60"/><rect x="175" width="2" height="60"/><rect x="181" width="3" height="60"/><rect x="188" width="4" height="60"/><rect x="195" width="2" height="60"/><rect x="201" width="5" height="60"/><rect x="209" width="2" height="60"/><rect x="215" width="4" height="60"/>
+          </g>
+        </svg>
+        <p class="boarding__seat">KUL → LHR · Gate R</p>
+        <button class="btn btn--navy boarding__btn" type="button" data-buy="Early bird — £8">Get early-bird tickets</button>
+      </div>
+    </div>
+
     <header class="sec__head sec__head--dark reveal">
       <p class="sec__kicker">05 · Flagship event</p>
       <h2>Festival Rantau <em>2027</em></h2>
@@ -502,6 +531,6 @@
   </div>
 </div>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=3" defer></script>
 </body>
 </html>

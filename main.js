@@ -100,6 +100,18 @@
     });
   });
 
+  /* ---------- boarding-pass countdown ---------- */
+  var cd = document.getElementById("boarding-countdown");
+  if (cd) {
+    var target = new Date("2027-06-12T11:00:00+01:00"); // 11:00 UK time (BST)
+    function tickCountdown() {
+      var days = Math.ceil((target - Date.now()) / 86400000);
+      cd.textContent = days > 0 ? days.toLocaleString("en-GB") + " days to go" : "It's festival time!";
+    }
+    tickCountdown();
+    setInterval(tickCountdown, 60000);
+  }
+
   /* ---------- form helper ---------- */
   function bindForm(formId, successId) {
     var form = document.getElementById(formId);
