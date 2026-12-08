@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration: wide view of a Malaysian food festival in a London park, colourful tents and crowds">
+<rect width="800" height="450" fill="#7EC3E8"/>
+<circle cx="680" cy="80" r="40" fill="#F5C400"/>
+<rect y="300" width="800" height="150" fill="#7FB069"/>
+<path d="M60 310 L140 220 L220 310 Z" fill="#B4182D"/><rect x="60" y="310" width="160" height="40" fill="#B4182D"/>
+<path d="M260 310 L340 220 L420 310 Z" fill="#F5C400"/><rect x="260" y="310" width="160" height="40" fill="#F5C400"/>
+<path d="M460 310 L540 220 L620 310 Z" fill="#0E6A54"/><rect x="460" y="310" width="160" height="40" fill="#0E6A54"/>
+<path d="M660 310 L730 220 L790 310 Z" fill="#1F4FA0"/><rect x="660" y="310" width="150" height="40" fill="#1F4FA0"/>
+<g fill="#0B1033"><circle cx="110" cy="392" r="12"/><circle cx="150" cy="398" r="12"/><circle cx="310" cy="392" r="12"/><circle cx="350" cy="398" r="12"/><circle cx="510" cy="392" r="12"/><circle cx="550" cy="398" r="12"/><circle cx="690" cy="392" r="12"/></g>
+<g fill="#B4182D"><circle cx="210" cy="398" r="12"/><circle cx="410" cy="398" r="12"/><circle cx="610" cy="398" r="12"/></g>
+<g fill="#FFF9F0"><rect x="95" y="278" width="30" height="20" rx="4"/><rect x="295" y="278" width="30" height="20" rx="4"/><rect x="495" y="278" width="30" height="20" rx="4"/></g>
+<g fill="#5A8F4C"><circle cx="40" cy="300" r="16"/><rect x="36" y="316" width="8" height="40"/><circle cx="760" cy="300" r="16"/><rect x="756" y="316" width="8" height="40"/></g>
+</svg>

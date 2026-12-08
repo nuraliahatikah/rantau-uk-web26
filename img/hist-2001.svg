@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration: 300 people in a small church hall with paper decorations, sharing nasi lemak">
+<rect width="800" height="450" fill="#FFF3E0"/>
+<path d="M60 90 L400 30 L740 90 L740 120 L60 120 Z" fill="#B4182D"/>
+<rect x="60" y="120" width="680" height="330" fill="#FBE3C4"/>
+<g fill="#F5C400"><path d="M140 130 l22 34 22-34Z"/><path d="M220 150 l22 34 22-34Z"/><path d="M300 128 l22 34 22-34Z"/><path d="M380 152 l22 34 22-34Z"/><path d="M460 130 l22 34 22-34Z"/><path d="M540 150 l22 34 22-34Z"/><path d="M620 128 l22 34 22-34Z"/></g>
+<g fill="#0B1033"><circle cx="150" cy="300" r="20"/><rect x="132" y="318" width="36" height="50" rx="12"/><circle cx="330" cy="300" r="20"/><rect x="312" y="318" width="36" height="50" rx="12"/><circle cx="510" cy="300" r="20"/><rect x="492" y="318" width="36" height="50" rx="12"/><circle cx="660" cy="300" r="20"/><rect x="642" y="318" width="36" height="50" rx="12"/></g>
+<g fill="#B4182D"><circle cx="240" cy="310" r="20"/><rect x="222" y="328" width="36" height="44" rx="12"/><circle cx="420" cy="310" r="20"/><rect x="402" y="328" width="36" height="44" rx="12"/><circle cx="590" cy="310" r="20"/><rect x="572" y="328" width="36" height="44" rx="12"/></g>
+<rect x="90" y="380" width="620" height="16" rx="8" fill="#C98A4B"/>
+<g fill="#FFF9F0"><rect x="130" y="362" width="26" height="14" rx="4"/><rect x="250" y="362" width="26" height="14" rx="4"/><rect x="370" y="362" width="26" height="14" rx="4"/><rect x="490" y="362" width="26" height="14" rx="4"/><rect x="610" y="362" width="26" height="14" rx="4"/></g>
+</svg>

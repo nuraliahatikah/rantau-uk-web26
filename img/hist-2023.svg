@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration: an outdoor festival in a London park at summer evening with food tents and string lights">
+<rect width="800" height="450" fill="#131A4A"/>
+<circle cx="640" cy="90" r="44" fill="#F5C400" opacity=".9"/>
+<g stroke="#F5C400" stroke-width="3" fill="none"><path d="M80 150 q160 60 320 0 q160-60 320 0" opacity=".8"/></g>
+<g fill="#F5C400"><circle cx="140" cy="172" r="8"/><circle cx="240" cy="192" r="8"/><circle cx="340" cy="172" r="8"/><circle cx="460" cy="172" r="8"/><circle cx="560" cy="192" r="8"/><circle cx="660" cy="172" r="8"/></g>
+<g><path d="M120 340 L190 250 L260 340 Z" fill="#B4182D"/><rect x="120" y="340" width="140" height="60" fill="#B4182D"/><rect x="168" y="290" width="44" height="46" rx="6" fill="#FFF9F0"/><path d="M280 340 L350 250 L420 340 Z" fill="#F5C400"/><rect x="280" y="340" width="140" height="60" fill="#F5C400"/><rect x="328" y="290" width="44" height="46" rx="6" fill="#0B1033"/></g>
+<g fill="#0E6A54"><path d="M480 340 L550 250 L620 340 Z"/><rect x="480" y="340" width="140" height="60"/></g>
+<rect x="528" y="290" width="44" height="46" rx="6" fill="#FFF9F0"/>
+<g fill="#1B2456"><circle cx="120" cy="420" r="14"/><circle cx="160" cy="428" r="14"/><circle cx="700" cy="420" r="14"/><circle cx="660" cy="428" r="14"/></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration: night market stalls glowing under warm string lights">
+<rect width="800" height="450" fill="#0B1033"/>
+<circle cx="670" cy="70" r="30" fill="#F5F6FA"/><circle cx="656" cy="62" r="24" fill="#0B1033"/>
+<g fill="#F5C400"><circle cx="60" cy="70" r="3"/><circle cx="140" cy="50" r="3"/><circle cx="240" cy="80" r="3"/><circle cx="330" cy="55" r="3"/><circle cx="440" cy="85" r="3"/><circle cx="530" cy="50" r="3"/></g>
+<path d="M0 130 Q400 190 800 130" stroke="#4A5072" stroke-width="3" fill="none"/>
+<g><path d="M40 220 L120 160 L200 220 Z" fill="#B4182D"/><rect x="40" y="220" width="160" height="120" fill="#B4182D"/><rect x="86" y="250" width="70" height="56" rx="6" fill="#FFD826"/></g>
+<g><path d="M280 220 L360 160 L440 220 Z" fill="#F5C400"/><rect x="280" y="220" width="160" height="120" fill="#F5C400"/><rect x="326" y="250" width="70" height="56" rx="6" fill="#0B1033"/></g>
+<g><path d="M520 220 L600 160 L680 220 Z" fill="#B4182D"/><rect x="520" y="220" width="160" height="120" fill="#B4182D"/><rect x="566" y="250" width="70" height="56" rx="6" fill="#FFD826"/></g>
+<g fill="#FFD826"><circle cx="120" cy="150" r="8"/><circle cx="360" cy="150" r="8"/><circle cx="600" cy="150" r="8"/><circle cx="200" cy="172" r="6"/><circle cx="440" cy="172" r="6"/><circle cx="680" cy="172" r="6"/></g>
+<g fill="#131A4A"><circle cx="250" cy="400" r="13"/><circle cx="290" cy="406" r="13"/><circle cx="480" cy="400" r="13"/><circle cx="520" cy="406" r="13"/></g>
+</svg>
