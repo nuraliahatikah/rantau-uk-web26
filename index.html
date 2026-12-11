@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -421,6 +421,15 @@
           <div><span class="boarding__label">Venue</span><strong>Riverside Fields, London (fictional venue)</strong></div>
           <div><span class="boarding__label">Countdown</span><strong id="boarding-countdown">—</strong></div>
         </div>
+        <div class="countdown-flip" id="countdown-flip" role="timer" aria-label="Live countdown to Festival Rantau 2027">
+          <div class="cf__cell"><span class="cf__num" id="cf-days">—</span><span class="cf__label">Days</span></div>
+          <span class="cf__sep" aria-hidden="true">:</span>
+          <div class="cf__cell"><span class="cf__num" id="cf-hours">—</span><span class="cf__label">Hours</span></div>
+          <span class="cf__sep" aria-hidden="true">:</span>
+          <div class="cf__cell"><span class="cf__num" id="cf-mins">—</span><span class="cf__label">Minutes</span></div>
+          <span class="cf__sep" aria-hidden="true">:</span>
+          <div class="cf__cell"><span class="cf__num" id="cf-secs">—</span><span class="cf__label">Seconds</span></div>
+        </div>
       </div>
       <div class="boarding__stub">
         <p class="boarding__admit">Admit all</p>
@@ -689,6 +698,6 @@
 </div>
 
 <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>↑</button>
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>

@@ -130,6 +130,42 @@
     setInterval(tickCountdown, 60000);
   }
 
+  /* ---------- live seconds countdown (boarding pass) ---------- */
+  var cfDays = document.getElementById("cf-days");
+  if (cfDays) {
+    var fest = new Date("2027-06-12T11:00:00+01:00");
+    var cells = {
+      d: document.getElementById("cf-days"),
+      h: document.getElementById("cf-hours"),
+      m: document.getElementById("cf-mins"),
+      s: document.getElementById("cf-secs")
+    };
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function tickLive() {
+      var diff = fest.getTime() - Date.now();
+      if (diff <= 0) {
+        cells.d.textContent = "00"; cells.h.textContent = "00";
+        cells.m.textContent = "00"; cells.s.textContent = "00";
+        cd.textContent = "It's festival time!";
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff % 86400000 / 3600000);
+      var m = Math.floor(diff % 3600000 / 60000);
+      var s = Math.floor(diff % 60000 / 1000);
+      cells.d.textContent = d.toLocaleString("en-GB");
+      cells.h.textContent = pad(h);
+      cells.m.textContent = pad(m);
+      cells.s.textContent = pad(s);
+      // pulse the seconds cell each tick
+      cells.s.parentElement.classList.remove("cf__tick");
+      void cells.s.parentElement.offsetWidth;
+      cells.s.parentElement.classList.add("cf__tick");
+    }
+    tickLive();
+    setInterval(tickLive, 1000);
+  }
+
   /* ---------- form helper ---------- */
   function bindForm(formId, successId) {
     var form = document.getElementById(formId);
