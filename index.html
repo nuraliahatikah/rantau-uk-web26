@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -58,13 +58,70 @@
     <p class="hero__note reveal d4">Festival Rantau 2027 · Sat 12 – Sun 13 June · Riverside Fields, London <span class="hero__note-sep">✦</span> <a href="#festival">see the lineup</a></p>
   </div>
   <svg class="hero__wau" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="#F5C400" stroke-width="3">
-      <path d="M100 10 L10 110 L100 210 L190 110 Z" fill="rgba(245,196,0,.08)"/>
-      <path d="M100 10 L100 210 M10 110 L190 110"/>
-      <path d="M55 60 L145 160 M145 60 L55 160" stroke="rgba(245,196,0,.4)"/>
-      <circle cx="100" cy="110" r="22" fill="#B4182D" stroke="none"/>
-      <circle cx="100" cy="110" r="10" fill="#F5C400" stroke="none"/>
+    <defs>
+      <linearGradient id="wauPanelA" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFE27A"/>
+        <stop offset=".55" stop-color="#B4182D"/>
+        <stop offset="1" stop-color="#7A1230"/>
+      </linearGradient>
+      <linearGradient id="wauPanelB" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFD826"/>
+        <stop offset=".55" stop-color="#D6202F"/>
+        <stop offset="1" stop-color="#8E1223"/>
+      </linearGradient>
+      <linearGradient id="wauPanelC" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#8E1223"/>
+        <stop offset=".6" stop-color="#B4182D"/>
+        <stop offset="1" stop-color="#F5C400"/>
+      </linearGradient>
+      <linearGradient id="wauPanelD" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#7A1230"/>
+        <stop offset=".6" stop-color="#C21B2D"/>
+        <stop offset="1" stop-color="#FFE27A"/>
+      </linearGradient>
+      <radialGradient id="wauHub" cx=".38" cy=".35" r=".8">
+        <stop offset="0" stop-color="#FFE27A"/>
+        <stop offset=".45" stop-color="#F5C400"/>
+        <stop offset="1" stop-color="#B48800"/>
+      </radialGradient>
+      <radialGradient id="wauHubRed" cx=".38" cy=".35" r=".8">
+        <stop offset="0" stop-color="#E4576A"/>
+        <stop offset=".5" stop-color="#B4182D"/>
+        <stop offset="1" stop-color="#6E0E1E"/>
+      </radialGradient>
+      <filter id="wauShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="6" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/>
+      </filter>
+    </defs>
+    <g filter="url(#wauShadow)">
+      <!-- silk panels: alternating gradients give the fold illusion -->
+      <path d="M100 10 L10 110 L100 110 Z" fill="url(#wauPanelA)"/>
+      <path d="M100 10 L190 110 L100 110 Z" fill="url(#wauPanelB)"/>
+      <path d="M10 110 L100 110 L100 210 Z" fill="url(#wauPanelC)"/>
+      <path d="M190 110 L100 110 L100 210 Z" fill="url(#wauPanelD)"/>
+      <!-- sheen highlights -->
+      <path d="M100 10 L10 110 L100 110 Z" fill="#FFF9F0" opacity=".14"/>
+      <path d="M190 110 L100 110 L100 210 Z" fill="#FFF9F0" opacity=".07"/>
+      <!-- frame -->
+      <g fill="none" stroke="#F5C400" stroke-width="3.5" stroke-linejoin="round">
+        <path d="M100 10 L10 110 L100 210 L190 110 Z"/>
+        <path d="M100 10 L100 210 M10 110 L190 110"/>
+      </g>
+      <!-- spine highlights -->
+      <g stroke="#FFE27A" stroke-width="1.2" opacity=".8" fill="none">
+        <path d="M100 12 L100 208"/>
+        <path d="M12 110 L188 110"/>
+      </g>
+      <!-- decorative inner diamond, shaded -->
+      <path d="M100 52 L58 110 L100 168 L142 110 Z" fill="none" stroke="#FFE27A" stroke-width="1.6" opacity=".75"/>
+      <path d="M100 52 L58 110 L100 168 L142 110 Z" fill="#7A1230" opacity=".18"/>
+      <!-- layered hub with 3D highlight -->
+      <circle cx="100" cy="110" r="24" fill="url(#wauHubRed)"/>
+      <circle cx="100" cy="110" r="24" fill="none" stroke="#6E0E1E" stroke-width="1.4" opacity=".8"/>
+      <circle cx="96.5" cy="106.5" r="11" fill="url(#wauHub)"/>
+      <circle cx="93.5" cy="103.5" r="3.4" fill="#FFF9F0" opacity=".9"/>
     </g>
+    <!-- tails -->
     <g stroke="#F5C400" stroke-width="2" fill="none" opacity=".8">
       <path d="M96 210 q4 14 0 26 q-4 14 0 24" stroke-dasharray="4 7"/>
       <path d="M104 210 q-4 14 0 26 q4 14 0 24" stroke-dasharray="4 7"/>

@@ -85,8 +85,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__note{margin-top:30px;font-size:14px;color:#AEB6DA}
 .hero__note a{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
 .hero__note-sep{margin:0 10px;color:var(--yellow)}
-.hero__wau{position:absolute;right:max(4vw,24px);top:8%;width:min(240px,26vw);z-index:1;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 14px 30px rgba(0,0,0,.4))}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+.hero__wau{position:absolute;right:max(4vw,24px);top:8%;width:min(240px,26vw);z-index:1;perspective:600px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.4));animation:none}
+.hero__wau{animation:wauFloat 8s ease-in-out infinite}
+.hero__wau > g:first-of-type{transform-style:preserve-3d;transform-origin:100px 110px;animation:wauTilt 8s ease-in-out infinite}
+@keyframes wauFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+@keyframes wauTilt{0%,100%{transform:rotateY(-14deg) rotateZ(-2deg)}50%{transform:rotateY(16deg) rotateZ(2deg)}}
 .hero__glow{position:absolute;left:30%;top:30%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,0,.1),transparent 65%);z-index:0}
 @media (max-width:720px){.hero__wau{opacity:.5;width:150px;top:auto;bottom:12%}}
 
