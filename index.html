@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=27">
+<link rel="stylesheet" href="styles.css?v=28">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -195,38 +195,10 @@
       </article>
       <article class="card reveal d1">
         <h3>Based in London, with chapters across the UK</h3>
-        <p class="map-hint">Tap a chapter to see its community</p>
-        <div class="chapter-map" id="chapter-map">
-          <svg viewBox="0 0 400 460" role="img" aria-label="Stylised map of the UK showing Rantau UK chapters — click a city to see details">
-            <defs>
-              <linearGradient id="ukLand" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#1B2456"/>
-                <stop offset="1" stop-color="#131A4A"/>
-              </linearGradient>
-            </defs>
-            <!-- Scotland -->
-            <path d="M182 22 q30-14 44 8 l14 20 q22 2 20 24 l-8 30 q14 18 2 36 l-16 26 8 22 -28 12 -30-6 -22-30 -14-38 8-44 22-20Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
-            <!-- England + Wales -->
-            <path d="M196 208 l38-12 26 4 30-6 34 18 22 34 14 40 6 36 -18 34 -30 24 -44 8 -60-4 -48-16 -30-28 -12-40 8-38 24-30 34-14Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
-            <!-- Wales bulge -->
-            <path d="M158 292 q-24 4-30 26 q-4 22 16 30 l30-6 12-28 -8-22Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
-            <!-- Cornwall -->
-            <path d="M148 398 l-36 22 -22 4 26-34 26-6Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
-            <!-- chapter dots: data-city keys -->
-            <g class="chapters">
-              <g class="chapter" data-city="glasgow" tabindex="0" role="button" aria-label="Scotland chapter — 640 members"><circle cx="204" cy="96" r="9" class="dot"/><text x="220" y="94" class="mlabel">Scotland</text></g>
-              <g class="chapter" data-city="manchester" tabindex="0" role="button" aria-label="North West chapter — 820 members"><circle cx="216" cy="218" r="9" class="dot"/><text x="234" y="216" class="mlabel">North West</text></g>
-              <g class="chapter" data-city="leeds" tabindex="0" role="button" aria-label="Yorkshire &amp; North East chapter — 710 members"><circle cx="262" cy="208" r="9" class="dot"/><text x="280" y="206" class="mlabel">Yorkshire</text></g>
-              <g class="chapter" data-city="birmingham" tabindex="0" role="button" aria-label="Midlands chapter — 960 members"><circle cx="242" cy="286" r="11" class="dot dot--big"/><text x="260" y="284" class="mlabel">Midlands</text></g>
-              <g class="chapter" data-city="cardiff" tabindex="0" role="button" aria-label="Wales chapter — 380 members"><circle cx="176" cy="322" r="8" class="dot"/><text x="106" y="318" class="mlabel">Wales</text></g>
-              <g class="chapter" data-city="bristol" tabindex="0" role="button" aria-label="South West chapter — 420 members"><circle cx="212" cy="352" r="8" class="dot"/><text x="230" y="350" class="mlabel">South West</text></g>
-              <g class="chapter" data-city="london" tabindex="0" role="button" aria-label="London &amp; South East chapter — 1,870 members"><circle cx="290" cy="368" r="13" class="dot dot--big"/><text x="310" y="366" class="mlabel">London &amp; SE</text></g>
-            </g>
-          </svg>
-          <div class="chapter-info" id="chapter-info" aria-live="polite">
-            <p class="chapter-info__hint">Select a chapter on the map ↑</p>
-          </div>
-        </div>
+        <ul class="chapter-list">
+          <li>London &amp; South East</li><li>Midlands</li><li>North West</li>
+          <li>Yorkshire &amp; North East</li><li>Scotland</li><li>Wales</li><li>South West</li>
+        </ul>
       </article>
       <article class="card card--yellow about__quote reveal d2">
         <blockquote><p>“Everyone with a connection to Malaysia is welcome.”</p></blockquote>
@@ -717,6 +689,6 @@
 </div>
 
 <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>↑</button>
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>

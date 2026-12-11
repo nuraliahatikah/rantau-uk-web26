@@ -233,25 +233,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:560px){.committee-grid{grid-template-columns:1fr}}
 
 /* ---- festival ---- */
-/* ---- chapter map ---- */
-.map-hint{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:10px}
-.chapter-map svg{width:100%;height:auto;display:block}
-.chapter-map .dot{fill:var(--red);stroke:var(--yellow);stroke-width:3;cursor:pointer;transition:r .2s}
-.chapter-map .dot--big{fill:var(--yellow);stroke:var(--red)}
-.chapter-map .chapter{cursor:pointer}
-.chapter-map .chapter:hover .dot,.chapter-map .chapter:focus-visible .dot{r:12}
-.chapter-map .chapter.is-active .dot{fill:var(--yellow);stroke:var(--red);r:13}
-.chapter-map .chapter.is-active .mlabel,.chapter-map .chapter:hover .mlabel{fill:#FFE27A}
-.chapter-map .mlabel{font:600 13px "Plus Jakarta Sans",sans-serif;fill:#4A5072;cursor:pointer}
-.about__story .chapter-map .mlabel{fill:#C9CFEA}
-.chapter-info{margin-top:14px;background:rgba(11,16,51,.05);border-radius:14px;padding:16px 18px;min-height:96px}
-.chapter-info h4{margin:0 0 4px;color:var(--navy);font-size:17px}
-.chapter-info__members{font-size:14px;color:var(--mute);margin-bottom:6px}
-.chapter-info__members strong{color:var(--red);font-size:18px}
-.chapter-info__rep{font-size:13.5px;font-weight:600;color:var(--navy)}
-.chapter-info__note{font-size:14px;color:var(--mute);margin-top:6px}
-.chapter-info__hint{color:var(--mute);font-size:14px;margin:0}
-
 /* ---- share row ---- */
 .share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
 .share-row__label{font-size:13.5px;color:#8F97BF;font-weight:600}

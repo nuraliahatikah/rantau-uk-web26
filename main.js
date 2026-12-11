@@ -255,39 +255,6 @@
     }
   });
 
-  /* ---------- interactive chapter map ---------- */
-  var CHAPTERS = {
-    london:     { name: "London & South East",   members: "1,870", rep: "Haris Iskandar",  note: "Home base — monthly mamak nights and the biggest festival crew." },
-    birmingham: { name: "Midlands",              members: "960",   rep: "Tan Mei Ling",    note: "Strong family programme — kuih workshops and kids' batik days." },
-    manchester: { name: "North West",            members: "820",   rep: "Kavitha Ramasamy",note: "Football Sundays and the famous Manchester rendang cook-off." },
-    leeds:      { name: "Yorkshire & North East",members: "710",   rep: "Siti Hajar Kamal",note: "Student hub — Arrival Buddy HQ and weekly study circles." },
-    glasgow:    { name: "Scotland",              members: "640",   rep: "Adam Zulkifli",   note: "Community iftars, ceilidh-meets-dikir barat nights." },
-    bristol:    { name: "South West",            members: "420",   rep: "Jessica Anak Linggi", note: "Sape jam sessions and coastal day trips." },
-    cardiff:    { name: "Wales",                 members: "380",   rep: "Daniel Wong Jun Hao", note: "Helpline volunteers and the Cardiff teh tarik corner." }
-  };
-  var map = document.getElementById("chapter-map");
-  var info = document.getElementById("chapter-info");
-  if (map && info) {
-    function showChapter(key, el) {
-      var c = CHAPTERS[key];
-      if (!c) return;
-      map.querySelectorAll(".chapter").forEach(function (g) { g.classList.remove("is-active"); });
-      el.classList.add("is-active");
-      info.innerHTML =
-        '<h4>' + c.name + '</h4>' +
-        '<p class="chapter-info__members"><strong>' + c.members + '</strong> members</p>' +
-        '<p><span class="chapter-info__rep">Chapter rep: ' + c.rep + '</span></p>' +
-        '<p class="chapter-info__note">' + c.note + '</p>';
-    }
-    map.querySelectorAll(".chapter").forEach(function (el) {
-      var key = el.getAttribute("data-city");
-      el.addEventListener("click", function () { showChapter(key, el); });
-      el.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showChapter(key, el); }
-      });
-    });
-  }
-
   /* ---------- share buttons (demo — no real accounts) ---------- */
   document.querySelectorAll("[data-share]").forEach(function (btn) {
     btn.addEventListener("click", function () {
