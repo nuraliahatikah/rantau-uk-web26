@@ -2,6 +2,47 @@
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- scroll progress + back to top ---------- */
+  var progressWrap = document.querySelector(".scroll-progress");
+  var progressBar = document.getElementById("scroll-progress-bar");
+  var toTop = document.getElementById("to-top");
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    if (progressBar) progressBar.style.transform = "scaleX(" + pct + ")";
+    if (toTop) toTop.hidden = window.scrollY < 600;
+  }
+  if (progressWrap) window.addEventListener("scroll", onScroll, { passive: true });
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  }
+  onScroll();
+
+  /* ---------- EN / BM language toggle ---------- */
+  // Elements opt in with data-bm="<malay>" — the original English stays in
+  // the markup, so nothing from content.json is ever lost.
+  var currentLang = "en";
+  var langToggle = document.getElementById("lang-toggle");
+  var langThumb = langToggle ? langToggle.querySelector(".lang-toggle__thumb") : null;
+  var i18nEls = Array.prototype.slice.call(document.querySelectorAll("[data-bm]"));
+  i18nEls.forEach(function (el) { el.dataset.en = el.textContent; });
+  function setLang(lang) {
+    var bm = lang === "bm";
+    i18nEls.forEach(function (el) {
+      el.textContent = bm ? el.dataset.bm : el.dataset.en;
+    });
+    if (langThumb) langThumb.textContent = bm ? "BM" : "EN";
+    if (langToggle) langToggle.setAttribute("aria-pressed", String(bm));
+    document.documentElement.lang = bm ? "ms" : "en-GB";
+  }
+  if (langToggle) {
+    langToggle.addEventListener("click", function () {
+      setLang(currentLang === "en" ? "bm" : "en");
+    });
+  }
+
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.getElementById("nav-menu");

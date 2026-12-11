@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=25">
+<link rel="stylesheet" href="styles.css?v=26">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -21,6 +21,7 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <p class="demo-banner" role="note">Demo content — fictional organisation</p>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
 <header class="site-header">
   <nav class="nav" aria-label="Primary">
@@ -32,13 +33,14 @@
       <span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span>
     </button>
     <ul id="nav-menu" class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#history">History</a></li>
-      <li><a href="#vision">Vision &amp; Mission</a></li>
-      <li><a href="#committee">Committee</a></li>
-      <li><a href="#festival">Festival</a></li>
-      <li><a href="#join">Join</a></li>
-      <li><a class="btn btn--yellow nav-cta" href="#tickets">Tickets</a></li>
+      <li><a href="#about" data-bm="Tentang">About</a></li>
+      <li><a href="#history" data-bm="Sejarah">History</a></li>
+      <li><a href="#vision" data-bm="Visi & Misi">Vision &amp; Mission</a></li>
+      <li><a href="#committee" data-bm="Jawatankuasa">Committee</a></li>
+      <li><a href="#festival" data-bm="Pesta">Festival</a></li>
+      <li><a href="#join" data-bm="Sertai">Join</a></li>
+      <li><a class="btn btn--yellow nav-cta" href="#tickets" data-bm="Tiket">Tickets</a></li>
+      <li><button class="lang-toggle" id="lang-toggle" type="button" aria-pressed="false" title="Tukar ke Bahasa Malaysia"><span class="lang-toggle__track"><span class="lang-toggle__thumb">EN</span></span><span class="sr-only">Switch language to Bahasa Malaysia</span></button></li>
     </ul>
   </nav>
 </header>
@@ -49,11 +51,11 @@
 <section class="hero" aria-label="Welcome">
   <div class="hero__inner wrap">
     <p class="hero__kicker reveal">Malaysian Diaspora Network UK · est. 1998 · volunteer-run</p>
-    <h1 class="reveal d1">Far from home,<br><em>close at heart.</em></h1>
+    <h1 class="reveal d1"><span data-bm="Jauh dari rumah,">Far from home,</span><br><em data-bm="dekat di hati.">close at heart.</em></h1>
     <p class="hero__sub reveal d2">Rantau UK is a volunteer-run network that connects Malaysians living in Britain: students, families, professionals and the 42 community associations they belong to. To <em lang="ms">merantau</em> is to leave home to find your way in the world — <em lang="ms">anak rantau</em> are the people who do it, and in the UK there are tens of thousands of us.</p>
     <div class="hero__cta reveal d3">
-      <a class="btn btn--red" href="#tickets">Get Festival Rantau tickets</a>
-      <a class="btn btn--ghost" href="#join">Join Rantau UK — it's free</a>
+      <a class="btn btn--red" href="#tickets" data-bm="Dapatkan tiket Festival Rantau">Get Festival Rantau tickets</a>
+      <a class="btn btn--ghost" href="#join" data-bm="Sertai Rantau UK — percuma">Join Rantau UK — it's free</a>
     </div>
     <p class="hero__note reveal d4">Festival Rantau 2027 · Sat 12 – Sun 13 June · Riverside Fields, London <span class="hero__note-sep">✦</span> <a href="#festival">see the lineup</a></p>
   </div>
@@ -562,6 +564,39 @@
   </div>
 </section>
 
+<!-- ============ FAQ ============ -->
+<section class="sec sec--faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="sec__head reveal">
+      <p class="sec__kicker">07 · FAQ</p>
+      <h2 id="faq-title" data-bm="Soalan, dijawab">Questions, answered</h2>
+      <p class="lead">The things people ask us most before their first Festival Rantau. (Demo answers — fictional organisation.)</p>
+    </header>
+    <div class="faq">
+      <details class="faq__item reveal">
+        <summary>Is Festival Rantau only for Malaysians?</summary>
+        <p>Not at all — everyone is welcome, Malaysian or not. Bring your friends and your appetite; about a third of our visitors each year have no Malaysian connection at all.</p>
+      </details>
+      <details class="faq__item reveal d1">
+        <summary>Do I need a ticket for the Pasar Malam?</summary>
+        <p>Your day pass covers everything, including the night market from 18:00. Under-12s come in free, and the closing lantern walk on Sunday needs no ticket at all.</p>
+      </details>
+      <details class="faq__item reveal d2">
+        <summary>Is the food halal?</summary>
+        <p>Every stall on Jalan Makan is halal, and stalls are clearly labelled for vegetarian and allergen info — the same way we run our community events all year.</p>
+      </details>
+      <details class="faq__item reveal d3">
+        <summary>How do I volunteer or get a stall?</summary>
+        <p>Use the buttons above — "Volunteer at the festival" and "Apply for a stall" — and the demo form will take your details. In real life, our Festival Director's team replies within a week.</p>
+      </details>
+      <details class="faq__item reveal d4">
+        <summary>Can I join Rantau UK if I just moved to the UK?</summary>
+        <p>That's exactly who we're here for. Membership is free, and the Arrival Buddy scheme pairs you with someone who has already survived their first British winter.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTACT / FOOTER ============ -->
 <footer class="footer" id="contact">
   <div class="wrap footer__grid">
@@ -627,6 +662,7 @@
   </div>
 </div>
 
-<script src="main.js?v=3" defer></script>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>
