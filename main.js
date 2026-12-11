@@ -39,7 +39,7 @@
   }
   if (langToggle) {
     langToggle.addEventListener("click", function () {
-      setLang(currentLang === "en" ? "bm" : "en");
+      setLang(langToggle.getAttribute("aria-pressed") === "true" ? "en" : "bm");
     });
   }
 
