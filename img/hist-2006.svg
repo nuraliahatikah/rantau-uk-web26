@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Illustration: map of the UK with connecting lines between cities as the network grows">
-<rect width="800" height="450" fill="#0B1033"/>
-<path d="M330 40 q40-18 70 6 l26 22 q30-8 38 18 l10 34 q26 10 16 40 l-18 46 q16 26-6 44 l-38 30 q-4 30-34 26 l-46-8 q-30 14-46-12 l-24-40 q-34-6-30-38 l6-44 q-20-24 4-44 l34-28 q8-32 38-26Z" fill="#1B2456" stroke="#F5C400" stroke-width="4"/>
-<g stroke="#B4182D" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none">
-<path d="M400 120 L390 210"/><path d="M390 210 L330 260"/><path d="M390 210 L455 255"/><path d="M390 210 L360 320"/><path d="M330 260 L300 330"/><path d="M455 255 L430 330"/><path d="M390 210 L470 180"/>
-</g>
-<g fill="#F5C400"><circle cx="400" cy="120" r="12"/><circle cx="330" cy="260" r="9"/><circle cx="455" cy="255" r="9"/><circle cx="360" cy="320" r="9"/><circle cx="300" cy="330" r="9"/><circle cx="430" cy="330" r="9"/><circle cx="470" cy="180" r="9"/></g>
-<circle cx="390" cy="210" r="16" fill="#B4182D"/><circle cx="390" cy="210" r="7" fill="#FFF9F0"/>
-</svg>

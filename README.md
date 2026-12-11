@@ -54,25 +54,31 @@ with interactive features on top.
 
 - 100% static: plain HTML/CSS/JS, zero dependencies, no build step
 - Fully responsive from 360px to desktop; hamburger nav below 900px
-- All imagery optimised: history photos at 900px, gallery photos at 1100px
-  JPEG (80–190 KB each), 360px committee portraits (~20 KB), inline SVG for
-  logo/motifs/skyline
-- Motion: count-up stats, scroll reveals, floating crescent, countdown pops —
-  transform/opacity only, fully disabled under `prefers-reduced-motion`
+- All imagery optimised: history photos at 900px (80–150 KB), gallery photos
+  at 1100px JPEG (124–191 KB), committee portraits at 360px (~20 KB each);
+  total image weight ≈ 1.8 MB; inline SVG for logo, motifs, skyline and
+  bunting
+- Motion: count-up stats, scroll reveals, floating crescent, countdown pops,
+  songket-pattern card borders, hover lifts — transform/opacity only, fully
+  disabled under `prefers-reduced-motion`
 - Accessible: skip link, semantic landmarks, ARIA tabs/dialog/timer with
   focus trapping, live-region form feedback, descriptive alt text on every
   photo, visible focus styles
 - `node scripts/verify-content.js` proves every `content.json` item is present
 
-## Images
+## Files
 
-- `img/hist-*.jpg` — one photo per history milestone (1998, 2001, 2006, 2012,
-  2017, 2020, 2023, 2026)
-- `img/fest-*.jpg` — the four `image_prompts` from `content.json` as photos
-- `img/haris.jpg`, `meiling.jpg`, `kavitha.jpg`, `adam.jpg`, `siti.jpg`,
-  `daniel.jpg`, `arvin.jpg`, `jessica.jpg` — committee portraits
-- `favicon.svg` — original Tube-roundel style logo (navy/yellow/red, no
-  official crests or Jata Negara)
+```
+index.html              the whole page
+styles.css              design system + all components
+main.js                 nav, countdown, tabs, modal, e-ticket, forms, confetti
+favicon.svg             original Tube-roundel style logo (no official crests)
+content.json            the challenge content (untouched)
+img/hist-*.jpg          photo per history milestone (8 files)
+img/fest-*.jpg          the four image_prompts as photos
+img/{name}.jpg          committee portraits (8 files)
+scripts/verify-content.js  content coverage checker
+```
 
 ## Deploy
 
