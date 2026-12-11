@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -57,76 +57,73 @@
     </div>
     <p class="hero__note reveal d4">Festival Rantau 2027 · Sat 12 – Sun 13 June · Riverside Fields, London <span class="hero__note-sep">✦</span> <a href="#festival">see the lineup</a></p>
   </div>
-  <svg class="hero__wau" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+  <!-- crescent & 14-point star (Jalur Gemilang) -->
+  <svg class="hero__crescent" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="wauPanelA" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#FFE27A"/>
-        <stop offset=".55" stop-color="#B4182D"/>
-        <stop offset="1" stop-color="#7A1230"/>
-      </linearGradient>
-      <linearGradient id="wauPanelB" x1="1" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFD826"/>
-        <stop offset=".55" stop-color="#D6202F"/>
+      <radialGradient id="starGlow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#FFE27A" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#FFE27A" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="80" cy="80" r="62" fill="url(#starGlow)" opacity=".5"/>
+    <path d="M96 34 a52 52 0 1 0 30 88 a40 40 0 1 1-30-88Z" fill="#F5C400" opacity=".95"/>
+    <g transform="translate(118 74)">
+      <g id="star14">
+        <path d="M0-20 L4.3-6.4 L18.5-6.2 L7 2.3 L11.5 16 L0 8 L-11.5 16 L-7 2.3 L-18.5-6.2 L-4.3-6.4 Z" fill="#F5C400" transform="scale(.78)"/>
+      </g>
+      <use href="#star14" transform="rotate(25.7) scale(.9)"/>
+    </g>
+  </svg>
+
+  <!-- hanging Pasar Malam lantern -->
+  <svg class="hero__lantern" viewBox="0 0 120 260" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="lampGlow" cx=".5" cy=".45" r=".55">
+        <stop offset="0" stop-color="#FFE27A" stop-opacity=".95"/>
+        <stop offset=".6" stop-color="#F5C400" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#F5C400" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lampBody" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#B4182D"/>
+        <stop offset=".5" stop-color="#E4576A"/>
         <stop offset="1" stop-color="#8E1223"/>
       </linearGradient>
-      <linearGradient id="wauPanelC" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#8E1223"/>
-        <stop offset=".6" stop-color="#B4182D"/>
-        <stop offset="1" stop-color="#F5C400"/>
-      </linearGradient>
-      <linearGradient id="wauPanelD" x1="1" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#7A1230"/>
-        <stop offset=".6" stop-color="#C21B2D"/>
-        <stop offset="1" stop-color="#FFE27A"/>
-      </linearGradient>
-      <radialGradient id="wauHub" cx=".38" cy=".35" r=".8">
-        <stop offset="0" stop-color="#FFE27A"/>
-        <stop offset=".45" stop-color="#F5C400"/>
-        <stop offset="1" stop-color="#B48800"/>
-      </radialGradient>
-      <radialGradient id="wauHubRed" cx=".38" cy=".35" r=".8">
-        <stop offset="0" stop-color="#E4576A"/>
-        <stop offset=".5" stop-color="#B4182D"/>
-        <stop offset="1" stop-color="#6E0E1E"/>
-      </radialGradient>
-      <filter id="wauShadow" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="6" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/>
-      </filter>
     </defs>
-    <g filter="url(#wauShadow)">
-      <!-- silk panels: alternating gradients give the fold illusion -->
-      <path d="M100 10 L10 110 L100 110 Z" fill="url(#wauPanelA)"/>
-      <path d="M100 10 L190 110 L100 110 Z" fill="url(#wauPanelB)"/>
-      <path d="M10 110 L100 110 L100 210 Z" fill="url(#wauPanelC)"/>
-      <path d="M190 110 L100 110 L100 210 Z" fill="url(#wauPanelD)"/>
-      <!-- sheen highlights -->
-      <path d="M100 10 L10 110 L100 110 Z" fill="#FFF9F0" opacity=".14"/>
-      <path d="M190 110 L100 110 L100 210 Z" fill="#FFF9F0" opacity=".07"/>
-      <!-- frame -->
-      <g fill="none" stroke="#F5C400" stroke-width="3.5" stroke-linejoin="round">
-        <path d="M100 10 L10 110 L100 210 L190 110 Z"/>
-        <path d="M100 10 L100 210 M10 110 L190 110"/>
-      </g>
-      <!-- spine highlights -->
-      <g stroke="#FFE27A" stroke-width="1.2" opacity=".8" fill="none">
-        <path d="M100 12 L100 208"/>
-        <path d="M12 110 L188 110"/>
-      </g>
-      <!-- decorative inner diamond, shaded -->
-      <path d="M100 52 L58 110 L100 168 L142 110 Z" fill="none" stroke="#FFE27A" stroke-width="1.6" opacity=".75"/>
-      <path d="M100 52 L58 110 L100 168 L142 110 Z" fill="#7A1230" opacity=".18"/>
-      <!-- layered hub with 3D highlight -->
-      <circle cx="100" cy="110" r="24" fill="url(#wauHubRed)"/>
-      <circle cx="100" cy="110" r="24" fill="none" stroke="#6E0E1E" stroke-width="1.4" opacity=".8"/>
-      <circle cx="96.5" cy="106.5" r="11" fill="url(#wauHub)"/>
-      <circle cx="93.5" cy="103.5" r="3.4" fill="#FFF9F0" opacity=".9"/>
+    <line x1="60" y1="0" x2="60" y2="52" stroke="#F5C400" stroke-width="2" stroke-dasharray="1 6"/>
+    <ellipse cx="60" cy="150" rx="56" ry="62" fill="url(#lampGlow)"/>
+    <rect x="46" y="50" width="28" height="10" rx="4" fill="#B48800"/>
+    <path d="M36 60 q24-12 48 0 l6 74 q-30 16-60 0Z" fill="url(#lampBody)"/>
+    <path d="M42 60 q18-10 36 0 l4 72 q-22 14-44 0Z" fill="#FFE27A" opacity=".22"/>
+    <rect x="40" y="132" width="40" height="9" rx="4" fill="#B48800"/>
+    <g stroke="#F5C400" stroke-width="2.4" fill="none" stroke-linecap="round">
+      <path d="M52 141 q3 12 0 22"/><path d="M60 141 q3 13 0 26"/><path d="M68 141 q-3 12 0 22"/>
     </g>
-    <!-- tails -->
-    <g stroke="#F5C400" stroke-width="2" fill="none" opacity=".8">
-      <path d="M96 210 q4 14 0 26 q-4 14 0 24" stroke-dasharray="4 7"/>
-      <path d="M104 210 q-4 14 0 26 q4 14 0 24" stroke-dasharray="4 7"/>
+  </svg>
+
+  <!-- bunga raya (hibiscus) -->
+  <svg class="hero__hibiscus" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="petalGrad" cx=".4" cy=".35" r=".85">
+        <stop offset="0" stop-color="#E4576A"/>
+        <stop offset=".55" stop-color="#B4182D"/>
+        <stop offset="1" stop-color="#7A1230"/>
+      </radialGradient>
+    </defs>
+    <g class="hibiscus__spin">
+      <g fill="url(#petalGrad)" stroke="#8E1223" stroke-width="1.6">
+        <path d="M70 62 C60 28 78 14 96 26 C106 36 96 58 74 66Z"/>
+        <path d="M78 66 C112 46 130 62 122 84 C112 96 88 88 76 72Z"/>
+        <path d="M76 74 C104 96 96 122 72 122 C60 112 64 88 74 74Z"/>
+        <path d="M64 74 C40 100 16 94 14 72 C24 58 50 60 66 70Z"/>
+        <path d="M62 66 C28 62 22 36 40 24 C56 24 66 44 66 62Z"/>
+      </g>
+      <g fill="#FFE27A" opacity=".9">
+        <circle cx="60" cy="52" r="2"/><circle cx="82" cy="48" r="2"/><circle cx="92" cy="70" r="2"/>
+        <circle cx="82" cy="94" r="2"/><circle cx="56" cy="92" r="2"/><circle cx="44" cy="68" r="2"/>
+      </g>
     </g>
-    <path class="wau__bow" d="M94 262 h12 m-9 8 h6" stroke="#F5C400" stroke-width="3" fill="none"/>
+    <path d="M70 70 q4 12 -2 24" stroke="#0E6A54" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <g fill="#F5C400"><circle cx="68" cy="76" r="3"/><circle cx="67" cy="86" r="3"/><circle cx="67" cy="96" r="2.6"/></g>
   </svg>
   <svg class="hero__skyline" viewBox="0 0 1440 320" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMax slice">
     <defs>
@@ -192,6 +189,14 @@
         <g fill="#F5C400" opacity=".5"><rect x="1244" y="190" width="4" height="7"/><rect x="1314" y="170" width="4" height="7"/></g>
       </g>
       <path d="M1120 200 L1150 140 L1180 200 Z" fill="#232C60" opacity=".9"/>
+      <!-- red telephone box -->
+      <g>
+        <rect x="860" y="238" width="34" height="62" rx="3" fill="#B4182D"/>
+        <rect x="866" y="246" width="22" height="26" rx="2" fill="#0B1033" stroke="#F5C400" stroke-width="1.4"/>
+        <rect x="860" y="232" width="34" height="8" rx="2" fill="#8E1223"/>
+        <text x="877" y="238" text-anchor="middle" font-family="sans-serif" font-size="5" font-weight="bold" fill="#FFE27A">T</text>
+        <g fill="#F5C400" opacity=".55"><rect x="869" y="250" width="4" height="4"/><rect x="880" y="250" width="4" height="4"/></g>
+      </g>
     </g>
     <rect y="298" width="1440" height="22" fill="#232C60"/>
   </svg>
