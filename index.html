@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"Rantau UK (fictional demo)","alternateName":"Malaysian Diaspora Network UK","foundingDate":"1998","slogan":"Far from home, close at heart.","email":"hello@rantau-uk.example","disambiguatingDescription":"Fictional organisation created for the WEB '26 hackathon."}
 </script>
@@ -33,14 +33,13 @@
       <span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span>
     </button>
     <ul id="nav-menu" class="nav-links">
-      <li><a href="#about" data-bm="Tentang">About</a></li>
-      <li><a href="#history" data-bm="Sejarah">History</a></li>
-      <li><a href="#vision" data-bm="Visi & Misi">Vision &amp; Mission</a></li>
-      <li><a href="#committee" data-bm="Jawatankuasa">Committee</a></li>
-      <li><a href="#festival" data-bm="Pesta">Festival</a></li>
-      <li><a href="#join" data-bm="Sertai">Join</a></li>
-      <li><a class="btn btn--yellow nav-cta" href="#tickets" data-bm="Tiket">Tickets</a></li>
-      <li><button class="lang-toggle" id="lang-toggle" type="button" aria-pressed="false" title="Tukar ke Bahasa Malaysia"><span class="lang-toggle__track"><span class="lang-toggle__thumb">EN</span></span><span class="sr-only">Switch language to Bahasa Malaysia</span></button></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#history">History</a></li>
+      <li><a href="#vision">Vision &amp; Mission</a></li>
+      <li><a href="#committee">Committee</a></li>
+      <li><a href="#festival">Festival</a></li>
+      <li><a href="#join">Join</a></li>
+      <li><a class="btn btn--yellow nav-cta" href="#tickets">Tickets</a></li>
     </ul>
   </nav>
 </header>
@@ -50,12 +49,12 @@
 <!-- ============ HERO ============ -->
 <section class="hero" aria-label="Welcome">
   <div class="hero__inner wrap">
-    <p class="hero__kicker reveal" data-bm="Rangkaian Anak Rantau Malaysia UK · 1998 · dikendalikan sukarelawan">Malaysian Diaspora Network UK · est. 1998 · volunteer-run</p>
-    <h1 class="reveal d1"><span data-bm="Jauh dari rumah,">Far from home,</span><br><em data-bm="dekat di hati.">close at heart.</em></h1>
+    <p class="hero__kicker reveal">Malaysian Diaspora Network UK · est. 1998 · volunteer-run</p>
+    <h1 class="reveal d1"><span>Far from home,</span><br><em>close at heart.</em></h1>
     <p class="hero__sub reveal d2">Rantau UK is a volunteer-run network that connects Malaysians living in Britain: students, families, professionals and the 42 community associations they belong to. To <em lang="ms">merantau</em> is to leave home to find your way in the world — <em lang="ms">anak rantau</em> are the people who do it, and in the UK there are tens of thousands of us.</p>
     <div class="hero__cta reveal d3">
-      <a class="btn btn--red" href="#tickets" data-bm="Dapatkan tiket Festival Rantau">Get Festival Rantau tickets</a>
-      <a class="btn btn--ghost" href="#join" data-bm="Sertai Rantau UK — percuma">Join Rantau UK — it's free</a>
+      <a class="btn btn--red" href="#tickets">Get Festival Rantau tickets</a>
+      <a class="btn btn--ghost" href="#join">Join Rantau UK — it's free</a>
     </div>
     <p class="hero__note reveal d4">Festival Rantau 2027 · Sat 12 – Sun 13 June · Riverside Fields, London <span class="hero__note-sep">✦</span> <a href="#festival">see the lineup</a></p>
   </div>
@@ -184,8 +183,8 @@
 <section id="about" class="sec sec--about">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="sec__kicker" data-bm="01 · Tentang">01 · About</p>
-      <h2 data-bm="Apakah Rantau UK?">What is Rantau UK?</h2>
+      <p class="sec__kicker">01 · About</p>
+      <h2>What is Rantau UK?</h2>
       <p class="lead">A network of Malaysians across Britain — from Aberdeen to Plymouth. We started as six students sharing news by email. Today we link campus societies and regional associations, run a welfare helpline, match new arrivals with buddies, and throw the biggest Malaysian festival in Europe every summer. Everything we do is run by volunteers, and everyone with a connection to Malaysia is welcome.</p>
     </header>
     <div class="about__grid">
@@ -196,10 +195,38 @@
       </article>
       <article class="card reveal d1">
         <h3>Based in London, with chapters across the UK</h3>
-        <ul class="chapter-list">
-          <li>London &amp; South East</li><li>Midlands</li><li>North West</li>
-          <li>Yorkshire &amp; North East</li><li>Scotland</li><li>Wales</li><li>South West</li>
-        </ul>
+        <p class="map-hint">Tap a chapter to see its community</p>
+        <div class="chapter-map" id="chapter-map">
+          <svg viewBox="0 0 400 460" role="img" aria-label="Stylised map of the UK showing Rantau UK chapters — click a city to see details">
+            <defs>
+              <linearGradient id="ukLand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1B2456"/>
+                <stop offset="1" stop-color="#131A4A"/>
+              </linearGradient>
+            </defs>
+            <!-- Scotland -->
+            <path d="M182 22 q30-14 44 8 l14 20 q22 2 20 24 l-8 30 q14 18 2 36 l-16 26 8 22 -28 12 -30-6 -22-30 -14-38 8-44 22-20Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
+            <!-- England + Wales -->
+            <path d="M196 208 l38-12 26 4 30-6 34 18 22 34 14 40 6 36 -18 34 -30 24 -44 8 -60-4 -48-16 -30-28 -12-40 8-38 24-30 34-14Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
+            <!-- Wales bulge -->
+            <path d="M158 292 q-24 4-30 26 q-4 22 16 30 l30-6 12-28 -8-22Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
+            <!-- Cornwall -->
+            <path d="M148 398 l-36 22 -22 4 26-34 26-6Z" fill="url(#ukLand)" stroke="#F5C400" stroke-width="2"/>
+            <!-- chapter dots: data-city keys -->
+            <g class="chapters">
+              <g class="chapter" data-city="glasgow" tabindex="0" role="button" aria-label="Scotland chapter — 640 members"><circle cx="204" cy="96" r="9" class="dot"/><text x="220" y="94" class="mlabel">Scotland</text></g>
+              <g class="chapter" data-city="manchester" tabindex="0" role="button" aria-label="North West chapter — 820 members"><circle cx="216" cy="218" r="9" class="dot"/><text x="234" y="216" class="mlabel">North West</text></g>
+              <g class="chapter" data-city="leeds" tabindex="0" role="button" aria-label="Yorkshire &amp; North East chapter — 710 members"><circle cx="262" cy="208" r="9" class="dot"/><text x="280" y="206" class="mlabel">Yorkshire</text></g>
+              <g class="chapter" data-city="birmingham" tabindex="0" role="button" aria-label="Midlands chapter — 960 members"><circle cx="242" cy="286" r="11" class="dot dot--big"/><text x="260" y="284" class="mlabel">Midlands</text></g>
+              <g class="chapter" data-city="cardiff" tabindex="0" role="button" aria-label="Wales chapter — 380 members"><circle cx="176" cy="322" r="8" class="dot"/><text x="106" y="318" class="mlabel">Wales</text></g>
+              <g class="chapter" data-city="bristol" tabindex="0" role="button" aria-label="South West chapter — 420 members"><circle cx="212" cy="352" r="8" class="dot"/><text x="230" y="350" class="mlabel">South West</text></g>
+              <g class="chapter" data-city="london" tabindex="0" role="button" aria-label="London &amp; South East chapter — 1,870 members"><circle cx="290" cy="368" r="13" class="dot dot--big"/><text x="310" y="366" class="mlabel">London &amp; SE</text></g>
+            </g>
+          </svg>
+          <div class="chapter-info" id="chapter-info" aria-live="polite">
+            <p class="chapter-info__hint">Select a chapter on the map ↑</p>
+          </div>
+        </div>
       </article>
       <article class="card card--yellow about__quote reveal d2">
         <blockquote><p>“Everyone with a connection to Malaysia is welcome.”</p></blockquote>
@@ -217,8 +244,8 @@
 <section id="history" class="sec sec--history">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="sec__kicker" data-bm="02 · Sejarah">02 · History</p>
-      <h2 data-bm="Dari senarai mel kepada rangkaian serantau, dalam 28 tahun.">From a mailing list to a nationwide network, in 28 years.</h2>
+      <p class="sec__kicker">02 · History</p>
+      <h2>From a mailing list to a nationwide network, in 28 years.</h2>
     </header>
     <ol class="timeline" role="list">
       <li class="tl reveal">
@@ -296,16 +323,16 @@
 <section id="vision" class="sec sec--vision">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="sec__kicker" data-bm="03 · Visi &amp; Misi">03 · Vision &amp; Mission</p>
-      <h2 data-bm="Hala tuju kami">What we're here for</h2>
+      <p class="sec__kicker">03 · Vision &amp; Mission</p>
+      <h2>What we're here for</h2>
     </header>
     <div class="vm">
       <article class="vm__card vm__card--vision reveal">
-        <h3 data-bm="Visi kami">Our vision</h3>
+        <h3>Our vision</h3>
         <p class="vm__statement">A Britain where every Malaysian feels at home, and every home has a little Malaysia in it.</p>
       </article>
       <article class="vm__card vm__card--mission reveal d1">
-        <h3 data-bm="Misi kami">Our mission</h3>
+        <h3>Our mission</h3>
         <p class="vm__statement">To connect, support and celebrate Malaysians across the UK, so no one has to find their way alone.</p>
       </article>
     </div>
@@ -316,7 +343,7 @@
       <article class="card reveal d3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12c-5 0-7-3-7-7 4 0 7 2 7 7Zm0-2c0-4 3-6 7-6 0 4-2 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><h3>Give back</h3><p>Help members build careers and contribute in the UK and back home.</p></article>
     </div>
     <div class="values reveal">
-      <h3 class="values__title" data-bm="Nilai kami">Our values</h3>
+      <h3 class="values__title">Our values</h3>
       <div class="values__row">
         <div class="value"><p lang="ms"><strong>Muhibbah</strong></p><p>Goodwill across every race, faith and state.</p></div>
         <div class="value"><p lang="ms"><strong>Gotong-royong</strong></p><p>We get things done together, as volunteers.</p></div>
@@ -330,15 +357,15 @@
 <section id="committee" class="sec sec--committee">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="sec__kicker" data-bm="04 · Jawatankuasa">04 · Committee</p>
-      <h2 data-bm="Orang di sebalik Rantau UK">The people behind Rantau UK</h2>
+      <p class="sec__kicker">04 · Committee</p>
+      <h2>The people behind Rantau UK</h2>
       <p class="lead">Elected by member associations at the 2025 AGM. Every role is unpaid. Term 2025–2027.</p>
     </header>
     <div class="committee-grid">
       <article class="member reveal">
         <img class="avatar avatar--photo" src="img/haris.jpg" alt="Portrait of Haris Iskandar, President of Rantau UK" width="240" height="240" loading="lazy">
         <h3>Haris Iskandar</h3>
-        <p class="member__role" data-bm="Presiden">President</p>
+        <p class="member__role">President</p>
         <p class="member__meta">Kuala Lumpur → London</p>
         <p class="member__bio">Civil engineer, in the UK since 2009. Joined as an Arrival Buddy and never left.</p>
         <p class="member__quote">“Every one of us was new here once.”</p>
@@ -346,7 +373,7 @@
       <article class="member reveal d1">
         <img class="avatar avatar--photo" src="img/meiling.jpg" alt="Portrait of Tan Mei Ling, Vice President of Rantau UK" width="360" height="360" loading="lazy">
         <h3>Tan Mei Ling</h3>
-        <p class="member__role" data-bm="Naib Presiden">Vice President</p>
+        <p class="member__role">Vice President</p>
         <p class="member__meta">Ipoh → Birmingham</p>
         <p class="member__bio">Pharmacist and mother of two. Built the Midlands family programme from scratch.</p>
         <p class="member__quote">“Our kids should grow up knowing where their kuih comes from.”</p>
@@ -354,7 +381,7 @@
       <article class="member reveal d2">
         <img class="avatar avatar--photo" src="img/kavitha.jpg" alt="Portrait of Kavitha Ramasamy, Secretary-General of Rantau UK" width="360" height="360" loading="lazy">
         <h3>Kavitha Ramasamy</h3>
-        <p class="member__role" data-bm="Setiausaha Agung">Secretary-General</p>
+        <p class="member__role">Secretary-General</p>
         <p class="member__meta">Klang → Manchester</p>
         <p class="member__bio">Solicitor who keeps 42 associations talking to each other.</p>
         <p class="member__quote">“A network is only as strong as its group chat.”</p>
@@ -362,7 +389,7 @@
       <article class="member reveal d3">
         <img class="avatar avatar--photo" src="img/adam.jpg" alt="Portrait of Adam Zulkifli, Treasurer of Rantau UK" width="360" height="360" loading="lazy">
         <h3>Adam Zulkifli</h3>
-        <p class="member__role" data-bm="Bendahari">Treasurer</p>
+        <p class="member__role">Treasurer</p>
         <p class="member__meta">Kota Bharu → Glasgow</p>
         <p class="member__bio">Accountant and the man behind Scotland's community iftars.</p>
         <p class="member__quote">“Every pound we raise goes back to the community.”</p>
@@ -370,7 +397,7 @@
       <article class="member reveal">
         <img class="avatar avatar--photo" src="img/siti.jpg" alt="Portrait of Siti Hajar Kamal, Students & Youth Director of Rantau UK" width="360" height="360" loading="lazy">
         <h3>Siti Hajar Kamal</h3>
-        <p class="member__role" data-bm="Pengarah Pelajar &amp; Belia">Students &amp; Youth Director</p>
+        <p class="member__role">Students &amp; Youth Director</p>
         <p class="member__meta">Johor Bahru → Leeds</p>
         <p class="member__bio">PhD researcher who now runs the Arrival Buddy scheme she once signed up to.</p>
         <p class="member__quote">“Your first winter is easier with a friend.”</p>
@@ -378,7 +405,7 @@
       <article class="member reveal d1">
         <img class="avatar avatar--photo" src="img/daniel.jpg" alt="Portrait of Daniel Wong Jun Hao, Welfare Director of Rantau UK" width="360" height="360" loading="lazy">
         <h3>Daniel Wong Jun Hao</h3>
-        <p class="member__role" data-bm="Pengarah Kebajikan">Welfare Director</p>
+        <p class="member__role">Welfare Director</p>
         <p class="member__meta">Penang → Cardiff</p>
         <p class="member__bio">NHS nurse who organises the volunteer helpline rota.</p>
         <p class="member__quote">“Nobody should have to call home at 3am because they had no one here.”</p>
@@ -386,7 +413,7 @@
       <article class="member reveal d2">
         <img class="avatar avatar--photo" src="img/arvin.jpg" alt="Portrait of Arvin Raj Selvam, Festival Director of Rantau UK" width="360" height="360" loading="lazy">
         <h3>Arvin Raj Selvam</h3>
-        <p class="member__role" data-bm="Pengarah Pesta">Festival Director</p>
+        <p class="member__role">Festival Director</p>
         <p class="member__meta">Melaka → London</p>
         <p class="member__bio">Event producer who has run Festival Rantau since 2021.</p>
         <p class="member__quote">“If you can smell the satay from the station, we've done our job.”</p>
@@ -394,7 +421,7 @@
       <article class="member reveal d3">
         <img class="avatar avatar--photo" src="img/jessica.jpg" alt="Portrait of Jessica Anak Linggi, Partnerships & Comms Director of Rantau UK" width="360" height="360" loading="lazy">
         <h3>Jessica Anak Linggi</h3>
-        <p class="member__role" data-bm="Pengarah Perkongsian &amp; Komunikasi">Partnerships &amp; Comms Director</p>
+        <p class="member__role">Partnerships &amp; Comms Director</p>
         <p class="member__meta">Kuching → Bristol</p>
         <p class="member__bio">Marketing manager from Sarawak who makes sure East Malaysia is always on the stage.</p>
         <p class="member__quote">“Malaysia doesn't stop at the South China Sea.”</p>
@@ -408,39 +435,39 @@
   <div class="wrap">
     <div class="boarding reveal" role="group" aria-label="Festival Rantau 2027 boarding pass">
       <div class="boarding__main">
-        <p class="boarding__badge" data-bm="Acara utama · Edisi ke-27">Flagship event · 27th edition</p>
+        <p class="boarding__badge">Flagship event · 27th edition</p>
         <h2 class="boarding__title">Festival Rantau <span class="boarding__year">2027</span></h2>
-        <p class="boarding__tag" data-bm="Cita rasa 13 negeri, di satu padang London.">A taste of all 13 states, in one London field.</p>
+        <p class="boarding__tag">A taste of all 13 states, in one London field.</p>
         <div class="boarding__route" aria-hidden="true">
-          <div class="boarding__port"><span class="boarding__label" data-bm="Dari">From</span><span class="boarding__code">KUL</span></div>
+          <div class="boarding__port"><span class="boarding__label">From</span><span class="boarding__code">KUL</span></div>
           <div class="boarding__dash"><svg class="boarding__plane" viewBox="0 0 24 24" width="26" height="26"><path d="M21 4l-8.5 8.5L14 19l-2.4 1.6-2.4-6-6-2.4L4.8 9.8 11 11.5 19.5 3z" fill="#F5C400"/></svg></div>
-          <div class="boarding__port boarding__port--end"><span class="boarding__label" data-bm="Ke">To</span><span class="boarding__code">LHR</span></div>
+          <div class="boarding__port boarding__port--end"><span class="boarding__label">To</span><span class="boarding__code">LHR</span></div>
         </div>
         <div class="boarding__meta">
-          <div><span class="boarding__label" data-bm="Tarikh">Dates</span><strong data-bm="Sabtu 12 – Ahad 13 Jun 2027">Sat 12 – Sun 13 June 2027</strong></div>
-          <div><span class="boarding__label" data-bm="Waktu (masa UK)">Hours (UK time)</span><strong>11:00–21:00 both days</strong></div>
-          <div><span class="boarding__label" data-bm="Lokasi">Venue</span><strong>Riverside Fields, London (fictional venue)</strong></div>
-          <div><span class="boarding__label" data-bm="Kiraan detik">Countdown</span><strong id="boarding-countdown">—</strong></div>
+          <div><span class="boarding__label">Dates</span><strong>Sat 12 – Sun 13 June 2027</strong></div>
+          <div><span class="boarding__label">Hours (UK time)</span><strong>11:00–21:00 both days</strong></div>
+          <div><span class="boarding__label">Venue</span><strong>Riverside Fields, London (fictional venue)</strong></div>
+          <div><span class="boarding__label">Countdown</span><strong id="boarding-countdown">—</strong></div>
         </div>
       </div>
       <div class="boarding__stub">
-        <p class="boarding__admit" data-bm="Laluan semua">Admit all</p>
+        <p class="boarding__admit">Admit all</p>
         <svg class="boarding__barcode" viewBox="0 0 220 60" aria-hidden="true" preserveAspectRatio="none">
           <g fill="#0B1033">
             <rect x="0" width="4" height="60"/><rect x="8" width="2" height="60"/><rect x="14" width="5" height="60"/><rect x="22" width="2" height="60"/><rect x="28" width="3" height="60"/><rect x="35" width="6" height="60"/><rect x="44" width="2" height="60"/><rect x="50" width="4" height="60"/><rect x="57" width="2" height="60"/><rect x="63" width="3" height="60"/><rect x="70" width="5" height="60"/><rect x="78" width="2" height="60"/><rect x="84" width="4" height="60"/><rect x="91" width="2" height="60"/><rect x="97" width="6" height="60"/><rect x="106" width="2" height="60"/><rect x="112" width="3" height="60"/><rect x="119" width="4" height="60"/><rect x="126" width="2" height="60"/><rect x="132" width="5" height="60"/><rect x="140" width="2" height="60"/><rect x="146" width="3" height="60"/><rect x="153" width="4" height="60"/><rect x="160" width="2" height="60"/><rect x="166" width="6" height="60"/><rect x="175" width="2" height="60"/><rect x="181" width="3" height="60"/><rect x="188" width="4" height="60"/><rect x="195" width="2" height="60"/><rect x="201" width="5" height="60"/><rect x="209" width="2" height="60"/><rect x="215" width="4" height="60"/>
           </g>
         </svg>
         <p class="boarding__seat">KUL → LHR · Gate R</p>
-        <button class="btn btn--navy boarding__btn" type="button" data-buy="Early bird — £8" data-bm="Dapatkan tiket awal">Get early-bird tickets</button>
+        <button class="btn btn--navy boarding__btn" type="button" data-buy="Early bird — £8">Get early-bird tickets</button>
       </div>
     </div>
 
     <header class="sec__head sec__head--dark reveal">
-      <p class="sec__kicker" data-bm="05 · Acara utama">05 · Flagship event</p>
+      <p class="sec__kicker">05 · Flagship event</p>
       <h2>Festival Rantau <em>2027</em></h2>
       <p class="lead lead--dark">27th edition · <strong>A taste of all 13 states, in one London field.</strong> Festival Rantau is the biggest Malaysian festival in Europe. For two days a London field turns into a kampung: a street of food stalls from every state, performers flown in from home, a kids' zone, careers talks and a pasar malam that runs until the lights go down. Everyone is welcome, Malaysian or not.</p>
       <p class="festival__when reveal d1">
-        <strong data-bm="Sabtu 12 – Ahad 13 Jun 2027">Sat 12 – Sun 13 June 2027</strong>
+        <strong>Sat 12 – Sun 13 June 2027</strong>
         <span>11:00–21:00 both days · Riverside Fields, London (fictional venue) · All times UK (Europe/London)</span>
       </p>
     </header>
@@ -469,10 +496,10 @@
 
     <div class="programme">
       <div class="prog reveal">
-        <h3 class="prog__heading" data-bm="Atur Cara">Programme</h3>
+        <h3 class="prog__heading">Programme</h3>
         <div class="tabs" role="tablist" aria-label="Festival days">
-          <button class="tab is-active" id="tab-sat" role="tab" aria-selected="true" aria-controls="panel-sat" type="button" data-bm="Sabtu 12 Jun">Saturday 12 June</button>
-          <button class="tab" id="tab-sun" role="tab" aria-selected="false" aria-controls="panel-sun" type="button" tabindex="-1" data-bm="Ahad 13 Jun">Sunday 13 June</button>
+          <button class="tab is-active" id="tab-sat" role="tab" aria-selected="true" aria-controls="panel-sat" type="button">Saturday 12 June</button>
+          <button class="tab" id="tab-sun" role="tab" aria-selected="false" aria-controls="panel-sun" type="button" tabindex="-1">Sunday 13 June</button>
         </div>
         <ol class="prog__list" id="panel-sat" role="tabpanel" aria-labelledby="tab-sat" tabindex="0">
           <li><span class="prog__time">11:00</span> Gates open and Jalan Makan starts serving</li>
@@ -492,15 +519,21 @@
       </div>
 
       <div class="tickets reveal d1" id="tickets">
-        <h3 class="prog__heading" data-bm="Tiket">Tickets</h3>
+        <h3 class="prog__heading">Tickets</h3>
         <div class="ticket"><span class="ticket__type">Early bird (until 31 Mar 2027)</span><span class="ticket__price">£8</span></div>
         <div class="ticket"><span class="ticket__type">Standard day pass</span><span class="ticket__price">£12</span></div>
         <div class="ticket"><span class="ticket__type">Family pass (2 adults + 3 kids)</span><span class="ticket__price">£30</span></div>
         <div class="ticket"><span class="ticket__type">Under 12s</span><span class="ticket__price">Free</span></div>
         <div class="tickets__ctas">
-          <button class="btn btn--yellow" type="button" data-buy="Early bird — £8" data-bm="Dapatkan tiket awal">Get early-bird tickets</button>
-          <a class="btn btn--ghost" href="#volunteer" data-bm="Menjadi sukarelawan">Volunteer at the festival</a>
-          <a class="btn btn--ghost" href="#stalls" data-bm="Mohon gerai">Apply for a stall</a>
+          <button class="btn btn--yellow" type="button" data-buy="Early bird — £8">Get early-bird tickets</button>
+          <a class="btn btn--ghost" href="#volunteer">Volunteer at the festival</a>
+          <a class="btn btn--ghost" href="#stalls">Apply for a stall</a>
+        </div>
+        <div class="share-row">
+          <span class="share-row__label">Share the festival:</span>
+          <button class="share-btn" type="button" data-share="copy" aria-label="Copy link to Festival Rantau">🔗 Link</button>
+          <button class="share-btn" type="button" data-share="whatsapp" aria-label="Share on WhatsApp (demo)">💬 WhatsApp</button>
+          <button class="share-btn" type="button" data-share="x" aria-label="Share on X (demo)">✖ Post</button>
         </div>
         <p class="tickets__note">All times are UK time (Europe/London). Riverside Fields is a fictional venue — no map, no real ticketing. Buttons open a demo order, nothing is charged.</p>
       </div>
@@ -512,8 +545,8 @@
 <section id="join" class="sec sec--join">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="sec__kicker" data-bm="06 · Sertai kami">06 · Get involved</p>
-      <h2 data-bm="Tempat untuk anda di meja kami">There's a seat at the table for you</h2>
+      <p class="sec__kicker">06 · Get involved</p>
+      <h2>There's a seat at the table for you</h2>
     </header>
     <div class="involve-grid" role="list">
       <article class="card reveal"><h3>Become a member</h3><p>Free. Event updates and access to the welfare helpline.</p></article>
@@ -535,20 +568,20 @@
       </div>
 
       <form class="join-form reveal d1" id="join-form" novalidate>
-        <h3 data-bm="Sertai Rantau UK — percuma">Join Rantau UK — it's free</h3>
+        <h3>Join Rantau UK — it's free</h3>
         <p class="join-form__hint">Demo form. Nothing is stored or sent — this site has no backend.</p>
         <div class="field">
-          <label for="jf-name" data-bm="Nama penuh">Full name</label>
+          <label for="jf-name">Full name</label>
           <input id="jf-name" name="name" type="text" autocomplete="name" required>
           <p class="field__error" id="jf-name-err" hidden>Please tell us your name.</p>
         </div>
         <div class="field">
-          <label for="jf-email" data-bm="E-mel">Email</label>
+          <label for="jf-email">Email</label>
           <input id="jf-email" name="email" type="email" autocomplete="email" required>
           <p class="field__error" id="jf-email-err" hidden>That email doesn't look right.</p>
         </div>
         <div class="field">
-          <label for="jf-interest" data-bm="Saya berminat untuk…">I'm interested in…</label>
+          <label for="jf-interest">I'm interested in…</label>
           <select id="jf-interest" name="interest">
             <option value="membership">Becoming a member (free)</option>
             <option value="volunteer">Volunteering at the festival</option>
@@ -557,7 +590,7 @@
             <option value="affiliate">Affiliating my association</option>
           </select>
         </div>
-        <button class="btn btn--red btn--full" type="submit" data-bm="Sertai Rantau UK">Join Rantau UK</button>
+        <button class="btn btn--red btn--full" type="submit">Join Rantau UK</button>
         <p class="join-form__success" id="join-success" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
@@ -568,29 +601,29 @@
 <section class="sec sec--faq" aria-labelledby="faq-title">
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="sec__kicker" data-bm="07 · Soalan">07 · FAQ</p>
-      <h2 id="faq-title" data-bm="Soalan, dijawab">Questions, answered</h2>
+      <p class="sec__kicker">07 · FAQ</p>
+      <h2 id="faq-title">Questions, answered</h2>
       <p class="lead">The things people ask us most before their first Festival Rantau. (Demo answers — fictional organisation.)</p>
     </header>
     <div class="faq">
       <details class="faq__item reveal">
-        <summary data-bm="Adakah Festival Rantau untuk orang Malaysia sahaja?">Is Festival Rantau only for Malaysians?</summary>
+        <summary>Is Festival Rantau only for Malaysians?</summary>
         <p>Not at all — everyone is welcome, Malaysian or not. Bring your friends and your appetite; about a third of our visitors each year have no Malaysian connection at all.</p>
       </details>
       <details class="faq__item reveal d1">
-        <summary data-bm="Perlukah tiket untuk Pasar Malam?">Do I need a ticket for the Pasar Malam?</summary>
+        <summary>Do I need a ticket for the Pasar Malam?</summary>
         <p>Your day pass covers everything, including the night market from 18:00. Under-12s come in free, and the closing lantern walk on Sunday needs no ticket at all.</p>
       </details>
       <details class="faq__item reveal d2">
-        <summary data-bm="Adakah makanannya halal?">Is the food halal?</summary>
+        <summary>Is the food halal?</summary>
         <p>Every stall on Jalan Makan is halal, and stalls are clearly labelled for vegetarian and allergen info — the same way we run our community events all year.</p>
       </details>
       <details class="faq__item reveal d3">
-        <summary data-bm="Bagaimana menjadi sukarelawan atau mendapat gerai?">How do I volunteer or get a stall?</summary>
+        <summary>How do I volunteer or get a stall?</summary>
         <p>Use the buttons above — "Volunteer at the festival" and "Apply for a stall" — and the demo form will take your details. In real life, our Festival Director's team replies within a week.</p>
       </details>
       <details class="faq__item reveal d4">
-        <summary data-bm="Bolehkah saya sertai Rantau UK jika baru tiba di UK?">Can I join Rantau UK if I just moved to the UK?</summary>
+        <summary>Can I join Rantau UK if I just moved to the UK?</summary>
         <p>That's exactly who we're here for. Membership is free, and the Arrival Buddy scheme pairs you with someone who has already survived their first British winter.</p>
       </details>
     </div>
@@ -632,9 +665,9 @@
 <div class="modal" id="ticket-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title" hidden>
   <div class="modal__backdrop" data-close></div>
   <div class="modal__panel">
-    <button class="modal__close" type="button" data-close aria-label="Close" data-bm="Tutup">×</button>
+    <button class="modal__close" type="button" data-close aria-label="Close">×</button>
     <p class="modal__kicker">Demo checkout — nothing is charged</p>
-    <h3 id="tm-title" data-bm="Dapatkan tiket Festival Rantau">Get Festival Rantau tickets</h3>
+    <h3 id="tm-title">Get Festival Rantau tickets</h3>
     <p class="modal__item">Sat 12 – Sun 13 June 2027 · Riverside Fields, London (fictional) · 11:00–21:00 UK time</p>
     <form id="ticket-form" novalidate>
       <div class="field">
@@ -659,10 +692,31 @@
       <button class="btn btn--red btn--full" type="submit">Complete demo order</button>
       <p class="join-form__success" id="tk-success" role="status" aria-live="polite" hidden></p>
     </form>
+    <div class="eticket" id="eticket" hidden>
+      <p class="eticket__ok">✔ Order complete — your demo e-ticket is ready</p>
+      <div class="eticket__pass">
+        <div class="eticket__head">
+          <span class="eticket__brand">RANTAU UK</span>
+          <span class="eticket__event">FESTIVAL RANTAU 2027</span>
+        </div>
+        <div class="eticket__body">
+          <div class="eticket__row"><span>Holder</span><strong id="et-name">—</strong></div>
+          <div class="eticket__row"><span>Ticket</span><strong id="et-type">—</strong></div>
+          <div class="eticket__row"><span>Date</span><strong>Sat 12 – Sun 13 June 2027</strong></div>
+          <div class="eticket__row"><span>Booking ref</span><strong id="et-ref">—</strong></div>
+        </div>
+        <svg class="eticket__code" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true" id="et-barcode"><g fill="#0B1033"></g></svg>
+        <p class="eticket__foot">Demo e-ticket — fictional organisation, nothing was charged</p>
+      </div>
+      <div class="eticket__actions">
+        <button class="btn btn--navy" type="button" id="et-print">Print / save as PDF</button>
+        <button class="btn btn--ghost-dark" type="button" data-close>Done</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <button class="to-top" id="to-top" type="button" aria-label="Back to top" hidden>↑</button>
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>

@@ -20,29 +20,6 @@
   }
   onScroll();
 
-  /* ---------- EN / BM language toggle ---------- */
-  // Elements opt in with data-bm="<malay>" — the original English stays in
-  // the markup, so nothing from content.json is ever lost.
-  var currentLang = "en";
-  var langToggle = document.getElementById("lang-toggle");
-  var langThumb = langToggle ? langToggle.querySelector(".lang-toggle__thumb") : null;
-  var i18nEls = Array.prototype.slice.call(document.querySelectorAll("[data-bm]"));
-  i18nEls.forEach(function (el) { el.dataset.en = el.textContent; });
-  function setLang(lang) {
-    var bm = lang === "bm";
-    i18nEls.forEach(function (el) {
-      el.textContent = bm ? el.dataset.bm : el.dataset.en;
-    });
-    if (langThumb) langThumb.textContent = bm ? "BM" : "EN";
-    if (langToggle) langToggle.setAttribute("aria-pressed", String(bm));
-    document.documentElement.lang = bm ? "ms" : "en-GB";
-  }
-  if (langToggle) {
-    langToggle.addEventListener("click", function () {
-      setLang(langToggle.getAttribute("aria-pressed") === "true" ? "en" : "bm");
-    });
-  }
-
   /* ---------- mobile nav ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var menu = document.getElementById("nav-menu");
@@ -180,12 +157,27 @@
     });
   }
   bindForm("join-form", "join-success");
-  bindForm("ticket-form", "tk-success");
 
-  /* ---------- ticket modal ---------- */
+  /* ---------- ticket form -> e-ticket ---------- */
   var modal = document.getElementById("ticket-modal");
   var ticketForm = document.getElementById("ticket-form");
+  var eticket = document.getElementById("eticket");
   var lastFocus = null;
+  function makeBarcode(seed) {
+    var g = eticket.querySelector("g");
+    g.innerHTML = "";
+    var x = 0, s = 0;
+    for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) >>> 0;
+    while (x < 232) {
+      var w = 1 + (s % 5); s = (s * 1103515245 + 12345) >>> 0;
+      var gap = 2 + (s % 5); s = (s * 1103515245 + 12345) >>> 0;
+      var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", x); rect.setAttribute("width", Math.min(w, 232 - x));
+      rect.setAttribute("height", "64");
+      g.appendChild(rect);
+      x += w + gap;
+    }
+  }
   function openModal(ticketType) {
     lastFocus = document.activeElement;
     if (ticketType) {
@@ -196,6 +188,8 @@
     }
     var tkSuccess = document.getElementById("tk-success");
     if (tkSuccess) tkSuccess.hidden = true;
+    ticketForm.hidden = false;
+    eticket.hidden = true;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("tk-name").focus();
@@ -204,6 +198,38 @@
     modal.hidden = true;
     document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
+  }
+  if (ticketForm) {
+    ticketForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      ["name", "email"].forEach(function (name) {
+        var input = ticketForm.elements[name];
+        var err = document.getElementById("tk-" + name + "-err");
+        var valid = input.value.trim() !== "" &&
+          (name !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()));
+        input.setAttribute("aria-invalid", valid ? "false" : "true");
+        if (err) err.hidden = valid;
+        if (!valid && ok) { input.focus(); ok = false; }
+      });
+      if (!ok) return;
+      var name = ticketForm.elements.name.value.trim();
+      var type = ticketForm.elements.type.value.split(" — ")[0];
+      var ref = "RR27-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      document.getElementById("et-name").textContent = name;
+      document.getElementById("et-type").textContent = type;
+      document.getElementById("et-ref").textContent = ref;
+      makeBarcode(ref + name);
+      ticketForm.hidden = true;
+      eticket.hidden = false;
+      document.getElementById("et-print").focus();
+    });
+  }
+  var printBtn = document.getElementById("et-print");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
   }
   document.querySelectorAll("[data-buy]").forEach(function (btn) {
     btn.addEventListener("click", function () { openModal(btn.getAttribute("data-buy")); });
@@ -227,5 +253,61 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
+  });
+
+  /* ---------- interactive chapter map ---------- */
+  var CHAPTERS = {
+    london:     { name: "London & South East",   members: "1,870", rep: "Haris Iskandar",  note: "Home base — monthly mamak nights and the biggest festival crew." },
+    birmingham: { name: "Midlands",              members: "960",   rep: "Tan Mei Ling",    note: "Strong family programme — kuih workshops and kids' batik days." },
+    manchester: { name: "North West",            members: "820",   rep: "Kavitha Ramasamy",note: "Football Sundays and the famous Manchester rendang cook-off." },
+    leeds:      { name: "Yorkshire & North East",members: "710",   rep: "Siti Hajar Kamal",note: "Student hub — Arrival Buddy HQ and weekly study circles." },
+    glasgow:    { name: "Scotland",              members: "640",   rep: "Adam Zulkifli",   note: "Community iftars, ceilidh-meets-dikir barat nights." },
+    bristol:    { name: "South West",            members: "420",   rep: "Jessica Anak Linggi", note: "Sape jam sessions and coastal day trips." },
+    cardiff:    { name: "Wales",                 members: "380",   rep: "Daniel Wong Jun Hao", note: "Helpline volunteers and the Cardiff teh tarik corner." }
+  };
+  var map = document.getElementById("chapter-map");
+  var info = document.getElementById("chapter-info");
+  if (map && info) {
+    function showChapter(key, el) {
+      var c = CHAPTERS[key];
+      if (!c) return;
+      map.querySelectorAll(".chapter").forEach(function (g) { g.classList.remove("is-active"); });
+      el.classList.add("is-active");
+      info.innerHTML =
+        '<h4>' + c.name + '</h4>' +
+        '<p class="chapter-info__members"><strong>' + c.members + '</strong> members</p>' +
+        '<p><span class="chapter-info__rep">Chapter rep: ' + c.rep + '</span></p>' +
+        '<p class="chapter-info__note">' + c.note + '</p>';
+    }
+    map.querySelectorAll(".chapter").forEach(function (el) {
+      var key = el.getAttribute("data-city");
+      el.addEventListener("click", function () { showChapter(key, el); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showChapter(key, el); }
+      });
+    });
+  }
+
+  /* ---------- share buttons (demo — no real accounts) ---------- */
+  document.querySelectorAll("[data-share]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kind = btn.getAttribute("data-share");
+      var text = "Festival Rantau 2027 — a taste of all 13 states, in one London field. Sat 12 – Sun 13 June. (Demo content — fictional organisation)";
+      if (kind === "copy") {
+        var url = location.href.split("#")[0] + "#festival";
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text + " " + url).then(function () {
+            btn.textContent = "✔ Copied!";
+            setTimeout(function () { btn.textContent = "🔗 Link"; }, 1800);
+          });
+        }
+      } else if (kind === "whatsapp") {
+        btn.textContent = "✔ Demo";
+        setTimeout(function () { btn.textContent = "💬 WhatsApp"; }, 1800);
+      } else if (kind === "x") {
+        btn.textContent = "✔ Demo";
+        setTimeout(function () { btn.textContent = "✖ Post"; }, 1800);
+      }
+    });
   });
 })();
