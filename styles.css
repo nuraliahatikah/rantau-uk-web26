@@ -409,3 +409,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 .reveal.is-in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* ---- confetti ---- */
+.confetti{position:fixed;z-index:200;pointer-events:none;border-radius:2px;animation:confettiFly var(--dur,1.2s) cubic-bezier(.15,.6,.4,1) forwards}
+@keyframes confettiFly{
+  0%{transform:translate(0,0) rotate(0);opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(var(--dx),calc(var(--dy) + 320px)) rotate(var(--rot));opacity:0}
+}

@@ -166,6 +166,39 @@
     setInterval(tickLive, 1000);
   }
 
+  /* ---------- confetti (Jalur Gemilang colours) ---------- */
+  var CONFETTI_COLORS = ["#B4182D", "#F5C400", "#FFF9F0", "#0B1033", "#E4576A"];
+  function burstConfetti(originEl) {
+    if (reduced) return;
+    var rect = originEl
+      ? originEl.getBoundingClientRect()
+      : { x: window.innerWidth / 2, y: window.innerHeight / 2, width: 0, height: 0 };
+    var cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2;
+    var pieces = [];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 36; i++) {
+      var p = document.createElement("span");
+      p.className = "confetti";
+      var color = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+      var size = 6 + Math.random() * 8;
+      p.style.background = color;
+      p.style.width = size + "px";
+      p.style.height = (size * 0.6) + "px";
+      p.style.left = cx + "px";
+      p.style.top = cy + "px";
+      p.style.setProperty("--dx", (Math.random() * 2 - 1) * 260 + "px");
+      p.style.setProperty("--dy", -(120 + Math.random() * 220) + "px");
+      p.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+      p.style.animationDuration = (0.9 + Math.random() * 0.7) + "s";
+      frag.appendChild(p);
+      pieces.push(p);
+    }
+    document.body.appendChild(frag);
+    setTimeout(function () {
+      pieces.forEach(function (p) { p.remove(); });
+    }, 1800);
+  }
+
   /* ---------- form helper ---------- */
   function bindForm(formId, successId) {
     var form = document.getElementById(formId);
@@ -188,6 +221,7 @@
         var name = form.elements.name.value.trim().split(" ")[0];
         success.textContent = "Terima kasih, " + name + "! This is a demo form — nothing was stored or sent. See you at Festival Rantau 2027! 🎪";
         success.hidden = false;
+        burstConfetti(success);
       }
       form.reset();
     });
@@ -258,6 +292,7 @@
       makeBarcode(ref + name);
       ticketForm.hidden = true;
       eticket.hidden = false;
+      burstConfetti(eticket);
       document.getElementById("et-print").focus();
     });
   }
